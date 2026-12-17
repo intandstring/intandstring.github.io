@@ -1,76 +1,373 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alex's Profile</title>
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.1/css/all.css" integrity="sha384-5sAR7xN1Nv6T6+dT2mhtzEpVJvfS3NScPQTrOxhwjIuvcA67KV2R5Jz6kr4abQsz" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <title>Alex Cruz, backend engineer</title>
+  <meta name="description" content="Alex Cruz is a backend engineer in Taiwan building Java and Spring Boot services, event-driven pipelines on Azure, and PostgreSQL data systems. Open to remote roles in APAC and European time zones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    .has-same-height .card {
-  height: 320px;
-  overflow: hidden;
-}
+    :root {
+      --paper: #F3F6F8;
+      --ink: #1C2733;
+      --ink-soft: #52606D;
+      --rule: #D5DDE3;
+      --route: #0E7C86;
+      --node: #FFFFFF;
+      --signal: #F2B84B;
+      --measure: 68ch;
+    }
 
-.card-content h3 {
-  text-align: center;
-}
+    * { box-sizing: border-box; }
 
-.table-profile td,
-th {
-  border: none !important;
-}
+    html { -webkit-text-size-adjust: 100%; }
 
-.table-profile td:first-of-type {
-  font-weight: bold;
-}
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
 
-.skills-content .media {
-  margin: 0 !important;
-  padding: 4px !important;
-  border: 0 !important;
-}
+    a { color: var(--route); text-underline-offset: 0.18em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, .flow li:focus-visible {
+      outline: 3px solid var(--signal);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
 
-.skills-content .progress {
-  height: 4px !important;
-}
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
 
-.custom-tags {
-  text-align: center !important;
-  display: block;
-}
+    .measure { max-width: var(--measure); }
 
-.portfolio-container .card {
-  margin-bottom: 2em;
-}
+    /* Hero */
+    header.hero {
+      padding: 6rem 0 4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+    }
+    .hero .lede {
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      line-height: 1.45;
+      margin: 0 0 1.5rem;
+      max-width: 34ch;
+    }
+    .hero .status {
+      color: var(--ink-soft);
+      margin: 0 0 2rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.75rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      font-weight: 500;
+    }
 
-.section-heading {
-  text-align: center;
-  margin-top: 1em;
-  margin-bottom: 6em;
-}
+    /* Sections */
+    section { padding: 4rem 0 0; }
+    h2 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+    }
+    .section-intro { color: var(--ink-soft); margin: 0 0 2.5rem; }
+    p { margin: 0 0 1rem; }
+
+    /* Case studies */
+    .case { margin: 0 0 4rem; }
+    .case .where { color: var(--ink-soft); margin: 0 0 1.25rem; }
+
+    .flow {
+      list-style: none;
+      margin: 2rem 0 0.75rem;
+      padding: 0;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 2.25rem;
+      counter-reset: none;
+    }
+    .flow li {
+      position: relative;
+      background: var(--node);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.85rem 0.9rem 0.9rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .flow li strong {
+      display: block;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    /* connector to the next stage */
+    .flow li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -2.25rem;
+      width: 2.25rem;
+      height: 2px;
+      background: var(--route);
+    }
+    .flow li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 5px);
+      right: -2.25rem;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 8px solid var(--route);
+      z-index: 1;
+    }
+    .flow li.key { border-color: var(--route); box-shadow: inset 0 0 0 1.5px var(--route); }
+
+    .flow-note {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin: 0 0 1.75rem;
+    }
+    .flow-note::before {
+      content: "";
+      flex: none;
+      width: 1.5rem;
+      height: 0;
+      border-top: 2px dashed var(--signal);
+      transform: translateY(-0.25em);
+    }
+
+    .outcomes {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+    .outcomes li { margin-bottom: 0.4rem; }
+
+    /* Projects */
+    .project {
+      border-top: 1px solid var(--rule);
+      padding: 1.5rem 0;
+    }
+    .project:last-of-type { border-bottom: 1px solid var(--rule); }
+    .project .stack { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 0.6rem; }
+
+    /* Experience timeline (a real sequence, newest first) */
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 1.5rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .timeline li:last-child { border-bottom: 1px solid var(--rule); }
+    .timeline time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .timeline p { margin: 0.2rem 0 0; color: var(--ink-soft); }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.5rem 2.5rem;
+      margin: 0;
+    }
+    .skills dt { font-weight: 600; }
+    .skills dd { margin: 0.2rem 0 0; color: var(--ink-soft); }
+
+    footer {
+      margin-top: 5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      header.hero { padding: 3.5rem 0 3rem; }
+      .flow {
+        grid-auto-flow: row;
+        gap: 1.75rem;
+      }
+      .flow li:not(:last-child)::after {
+        top: auto;
+        bottom: -1.75rem;
+        right: auto;
+        left: 1.5rem;
+        width: 2px;
+        height: 1.75rem;
+      }
+      .flow li:not(:last-child)::before {
+        top: auto;
+        right: auto;
+        left: calc(1.5rem - 5px);
+        bottom: -1.75rem;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-top: 8px solid var(--route);
+        border-bottom: 0;
+      }
+      .timeline li { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .flow li { break-inside: avoid; }
+    }
   </style>
 </head>
 
 <body>
+  <div class="page">
 
-    <!-- Header -->
-    <section class="hero is-link is-fullheight is-fullheight-with-navbar">
-      <div class="hero-body">
-        <div class="container">
-          <h1 class="title is-1">
-            Alex Cruz
-          </h1>
-          <h2 class="subtitle is-3">
-            Software Engineer
-          </h2>
+    <header class="hero">
+      <h1>Alex Cruz</h1>
+      <p class="lede">Backend engineer. I build Java services and event-driven pipelines that move large files and large datasets reliably.</p>
+      <p class="status">Based in New Taipei City, Taiwan. Open to full-time remote roles in APAC and European time zones.</p>
+      <ul class="links">
+        <li><a href="mailto:alex.av.cruz311@gmail.com">alex.av.cruz311@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/aavc311">LinkedIn</a></li>
+        <li><a href="https://github.com/intandstring">GitHub</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <p class="section-intro measure">Two systems I built in production, described at the architecture level.</p>
+
+        <article class="case" aria-labelledby="case-imaging">
+          <div class="measure">
+            <h3 id="case-imaging">Medical imaging submission platform</h3>
+            <p class="where">Perceptive Inc. (via WITS), remote, 2026 to now</p>
+            <p>A serverless backend that takes multi-gigabyte DICOM image uploads from clinical sites, stores them securely, anonymizes them, and confirms delivery back to the person who submitted them. It runs at 400+ sites and has handled more than 60,000 submissions.</p>
+          </div>
+
+          <ol class="flow" aria-label="How a submission moves through the platform">
+            <li><strong>Clinical site</strong>Uploads DICOM studies in chunks</li>
+            <li><strong>Blob Storage</strong>High-throughput upload path for multi-GB files</li>
+            <li class="key"><strong>Spring Cloud Function</strong>Records each submission and starts processing</li>
+            <li><strong>Service Bus</strong>Queues anonymization jobs for consumers</li>
+            <li><strong>Anonymization</strong>Strips patient identifiers before images move on</li>
+          </ol>
+          <p class="flow-note">Azure SignalR sends a delivery receipt back to the submitter once the platform has the files.</p>
+
+          <ul class="outcomes measure">
+            <li>Shipped seven releases (v1.0.0 to v1.7.0), about 100 work items in total.</li>
+            <li>Wrote 17 Flyway migrations, each with a tested rollback script, so every schema change can be reversed.</li>
+            <li>Added a summary table and indexes so history and export queries read one stored count instead of scanning full JSON records.</li>
+          </ul>
+        </article>
+
+        <article class="case" aria-labelledby="case-maps">
+          <div class="measure">
+            <h3 id="case-maps">Navigation map data for in-car systems</h3>
+            <p class="where">TomTom, Taipei, 2021 to 2025</p>
+            <p>Map adapters that turn raw map data into the navigation maps automotive OEMs ship in their vehicles. I was the primary developer of the HD, SD and Opaque Data Layer adapters, working with teams in the Netherlands and Japan.</p>
+          </div>
+
+          <ol class="flow" aria-label="How map data becomes an in-car navigation map">
+            <li><strong>Map sources</strong>Up to 100 GB of APAC and US map data</li>
+            <li class="key"><strong>Map adapters</strong>HD, SD and Opaque Data Layer, in Java and C++</li>
+            <li><strong>Map services</strong>REST APIs on Spring Boot and PostgreSQL</li>
+            <li><strong>Release builds</strong>Ubuntu, QNX and INTEGRITY RTOS</li>
+            <li><strong>Vehicles</strong>Navigation maps in cars across Japan</li>
+          </ol>
+          <p class="flow-note">CI/CD on GitHub Actions and Jenkins builds and tests every platform before release.</p>
+
+          <ul class="outcomes measure">
+            <li>Designed PostgreSQL schemas and tuned complex SQL queries for the map data services.</li>
+            <li>Improved the C++ core drive engine and its multi-language translation system.</li>
+            <li>Covered services with unit and integration tests using JUnit, Mockito and Testcontainers.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-intro measure">Code you can read. More on <a href="https://github.com/intandstring">GitHub</a>.</p>
+
+        <div class="project measure">
+          <h3><a href="https://github.com/intandstring/Task-Scheduling">Task Scheduling Service</a></h3>
+          <p class="stack">Java 21, Spring Boot, MySQL, Redis, RocketMQ, Docker Compose</p>
+          <p>A REST service that schedules tasks for a future time, keeps them in MySQL, buffers due tasks in Redis, and publishes them to RocketMQ when they fire. Tasks can be looked up, listed by status and cancelled before they run.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-   
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <p class="section-intro measure">Most recent first.</p>
+        <ol class="timeline">
+          <li>
+            <time>Jan 2026 to now</time>
+            <div><strong>Senior Software Engineer, Perceptive Inc. (via WITS)</strong><p>Remote. Serverless medical imaging backend on Azure.</p></div>
+          </li>
+          <li>
+            <time>Jul 2021 to Oct 2025</time>
+            <div><strong>Software Engineer, TomTom</strong><p>Taipei. Map data adapters and services for automotive OEMs.</p></div>
+          </li>
+          <li>
+            <time>Feb 2019 to Jun 2021</time>
+            <div><strong>Graduate Assistant, National Dong Hwa University</strong><p>Hualien. Python, Spring Boot and Vue.js applications for education clients.</p></div>
+          </li>
+          <li>
+            <time>2015 to 2021</time>
+            <div><strong>B.S. and M.S. in Computer Science and Engineering, National Dong Hwa University</strong><p>Master's GPA 4.5/4.5, Bachelor's GPA 4.0/4.0.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <p class="section-intro measure">What I use day to day, and what I've shipped with.</p>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Java, Python, C++, C, TypeScript</dd></div>
+          <div><dt>Frameworks</dt><dd>Spring Boot, Spring Cloud Function, Flask, Django, Vue.js, Node.js</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, SQL Server, MySQL, MariaDB, MongoDB, SQLite, Flyway</dd></div>
+          <div><dt>Cloud</dt><dd>Azure Functions, Blob Storage, Service Bus, SignalR, Application Insights, AWS S3</dd></div>
+          <div><dt>Delivery</dt><dd>GitHub Actions, Jenkins, Docker, Azure DevOps, Gradle, Maven, CMake</dd></div>
+          <div><dt>Testing</dt><dd>JUnit, Mockito, Testcontainers, Google Test</dd></div>
+          <div><dt>Platforms</dt><dd>Linux, Windows, macOS, QNX, INTEGRITY RTOS</dd></div>
+          <div><dt>Languages spoken</dt><dd>English (native), Mandarin Chinese (TOCFL Level 3, listening and speaking)</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>Alex Cruz, New Taipei City, Taiwan. Taiwan permanent resident (APRC).</p>
+    </footer>
+
+  </div>
 </body>
-
 </html>
