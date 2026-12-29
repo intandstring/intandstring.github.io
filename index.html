@@ -271,7 +271,7 @@
           <div class="measure">
             <h3 id="case-imaging">Medical imaging submission platform</h3>
             <p class="where">Perceptive Inc. (via WITS), remote, 2026 to now</p>
-            <p>A serverless backend that takes multi-gigabyte DICOM image uploads from clinical sites, stores them securely, anonymizes them, and confirms delivery back to the person who submitted them. It runs at 400+ sites and has handled more than 60,000 submissions.</p>
+            <p>A serverless backend that takes multi-gigabyte DICOM image uploads from clinical sites, stores them securely, hands them to an anonymization service, and confirms delivery back to the person who submitted them. It runs at 400+ sites and has handled more than 60,000 submissions.</p>
           </div>
 
           <ol class="flow" aria-label="How a submission moves through the platform">
@@ -279,7 +279,7 @@
             <li><strong>Blob Storage</strong>High-throughput upload path for multi-GB files</li>
             <li class="key"><strong>Spring Cloud Function</strong>Records each submission and starts processing</li>
             <li><strong>Service Bus</strong>Queues anonymization jobs for consumers</li>
-            <li><strong>Anonymization</strong>Strips patient identifiers before images move on</li>
+            <li><strong>Anonymization service</strong>Separate system that strips patient identifiers</li>
           </ol>
           <p class="flow-note">Azure SignalR sends a delivery receipt back to the submitter once the platform has the files.</p>
 
